@@ -3,14 +3,14 @@ import bcrypt from "bcrypt";
 import User from "../models/user.js";
 import jwt from "jsonwebtoken";
 
-const authrouter = express.Router();
+const authroute = express.Router();
 
 // signup
-authrouter.get("/register", (req, res) => {
+authroute.get("/register", (req, res) => {
     res.render("signup");
 });
 
-authrouter.post("/register", async (req, res) => {
+authroute.post("/register", async (req, res) => {
     const { name, phone, password } = req.body;
     const fail = (status, alertMessage) => res.status(status).render("signup", { alertMessage });
 
@@ -18,7 +18,7 @@ authrouter.post("/register", async (req, res) => {
 
     try {
         await User.create({ name, phone, password: await bcrypt.hash(password, 10) });
-        res.redirect("/auth/login");
+        res.redirect("/");
     } catch (err) {
         if (err.name === "ValidationError") return fail(400, Object.values(err.errors)[0].message);
         if (err.code === 11000) return fail(409, `${Object.keys(err.keyPattern)[0]} is already taken`);
@@ -27,18 +27,18 @@ authrouter.post("/register", async (req, res) => {
 });
 
 // login
-authrouter.get("/login", (req, res) => {
+authroute.get("/login", (req, res) => {
     res.render("login");
 });
 
-authrouter.post("/login", async(req, res) => {
+authroute.post("/login", async(req, res) => {
 const {name , password } = req.body;
 const user = await User.findOne({ name }).select("+password");
 const ok = user && await bcrypt.compare(password, user.password);
 if (!ok) return res.status(401).render("login", { alertMessage: "Invalid name or password" });
-const token = jwt.sign({ id: User._id }, process.env.JWT_SECRET, { expiresIn: process.env.JWT_EXPIRES_IN });
+const token = jwt.sign({ id: user._id }, process.env.JWT_SECRET, { expiresIn: process.env.JWT_EXPIRES_IN });
 res.cookie("token", token, { httpOnly: true });
-res.send("on chating page");
+res.redirect("/");
 });
 
-export default authrouter;
+export default authroute;

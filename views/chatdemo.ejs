@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Add LI from Input</title>
+</head>
+<body>
+  <form id="item-form">
+    <input id="item-input" type="text" placeholder="Type an item..." required />
+    <button type="submit">Add</button>
+  </form>
+
+  <ul id="item-list"></ul>
+
+  <script>
+    const form = document.getElementById("item-form");
+    const input = document.getElementById("item-input");
+    const list = document.getElementById("item-list");
+
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+
+      const text = input.value.trim();
+      if (!text) return;
+
+      const li = document.createElement("li");
+      li.textContent = text;
+      list.appendChild(li);
+
+      input.value = "";
+      input.focus();
+    });
+  </script>
+</body>
+</html>
