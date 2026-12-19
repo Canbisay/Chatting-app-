@@ -36,7 +36,7 @@ const {name , password } = req.body;
 const user = await User.findOne({ name }).select("+password");
 const ok = user && await bcrypt.compare(password, user.password);
 if (!ok) return res.status(401).render("login", { alertMessage: "Invalid name or password" });
-const token = jwt.sign({ id: user._id }, process.env.JWT_SECRET, { expiresIn: process.env.JWT_EXPIRES_IN });
+const token = jwt.sign({ id: user._id , name: user.name }, process.env.JWT_SECRET, { expiresIn: process.env.JWT_EXPIRES_IN });
 res.cookie("token", token, { httpOnly: true });
 res.redirect("/");
 });
