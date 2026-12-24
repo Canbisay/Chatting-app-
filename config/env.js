@@ -5,7 +5,7 @@ dotenv.config();
 const required = ["MONGO_URI",  "JWT_SECRET"];
 const missing = required.filter((key) => !process.env[key]);
 
-// Fail fast: better to crash at start than fail mysteriously later
+// Fail 
 if (missing.length > 0) {
   throw new Error(`Missing env variables: ${missing.join(", ")}`);
 }

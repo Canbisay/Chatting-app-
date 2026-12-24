@@ -3,9 +3,10 @@ import { env } from "./config/env.js";
 import express from "express";
 import path from "path";
 import { fileURLToPath } from "url";
-import authrouter from "./routes/auth.js";
+import authroute from "./routes/auth.js";
 import verifyToken from "./middlewares/auth.js";
 import cookieParser from "cookie-parser";
+import chatroute from "./routes/chat.js";
 
 
 const __filename = fileURLToPath(import.meta.url);
@@ -14,8 +15,8 @@ const __dirname = path.dirname(__filename);
 const server = express();
 
 server.set('view engine', 'ejs');
-server.set('views', path.join(__dirname, 'views')); 
-server.use(express.json()); 
+server.set('views', path.join(__dirname, 'views'));
+server.use(express.json());
 server.use(express.urlencoded({ extended: true }));
 server.use(express.static('public'));
 server.use(cookieParser());
@@ -33,8 +34,9 @@ const start = async () => {
 };
 start();
 
-server.get("/" ,verifyToken ,(req ,res) => {
-    res.render("User");
+server.get("/", verifyToken, (req, res) => {
+  res.render("chat");
 });
 
-server.use("/auth" , authrouter);
+server.use("/auth", authroute);
+server.use("/chat", verifyToken , chatroute);
