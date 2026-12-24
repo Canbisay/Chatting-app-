@@ -15,9 +15,12 @@
    </div>
 
    <div class="msgs"></div>
-
+   <div class="reply-preview" style="display: none;"> 
+        <span class="reply-preview-text"></span>
+        <button class="cancel-reply">✕</button>
+   </div>
    <div class="inputbar">
-        <input type="text" placeholder="type a message.." class="inputmsg">
+        <textarea rows="1" placeholder="type a message.." class="inputmsg"></textarea> 
         <button class="send-btn">send</button>
    </div>
     <script src="/socket.io/socket.io.js"></script>

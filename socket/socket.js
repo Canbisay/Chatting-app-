@@ -11,10 +11,11 @@ export function initSocket(server) {
       console.log(`User ${room} connected (${socket.id})`);
     }
     
-    socket.on('private_message', ({ to, text , from }) => {
-      io.to(to).emit('new_message', { from: from, to: to , text: text });
-      io.to(from).emit('new_message', { from: from, to : to, text : text });
-    });
+  socket.on('private_message', ({ to, text, from, replyTo = null }) => { 
+  const payload = { from, to, text, replyTo };                          
+  io.to(to).emit('new_message', payload);                               
+  io.to(from).emit('new_message', payload);                             
+});
   });
 
   return io;

@@ -28,6 +28,7 @@ body {
     padding: 20px;
     display: flex;
     flex-direction: column;
+    gap:6px;
 }
 
 .welcomeText {
@@ -94,6 +95,9 @@ body {
     font-weight: 500;
     cursor: pointer;
     transition: all 0.2s ease;
+    display: flex;
+    justify-content: space-between; 
+    align-items: center;
 }
 
 .user-box:hover {
@@ -167,4 +171,27 @@ body {
 #searchInput:focus {
     border-color: #e58a36;
     box-shadow: 0 0 0 2px #e58a36;
+}
+
+.user-box-btn{
+    background-color: cornflowerblue;
+    border-radius: 5px;
+    border-color: black;
+}
+
+.friend-box {
+  width: 100%;
+  padding: 12px 16px;
+  border-radius: 8px;
+  background-color: #1f2d3b;
+  color: #fff;
+  font-size: 15px;
+  font-weight: 500;
+  cursor: pointer;
+  box-sizing: border-box;
+  transition: background-color 0.15s ease;
+}
+
+.friend-box:hover {
+  background-color: #e58a36;
 }

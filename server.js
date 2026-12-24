@@ -8,7 +8,6 @@ import verifyToken from "./middlewares/auth.js";
 import cookieParser from "cookie-parser";
 import chatroute from "./routes/chat.js";
 import http from "http";
-import { Server } from "socket.io";
 import { initSocket } from "./socket/socket.js";
 
 const __filename = fileURLToPath(import.meta.url);

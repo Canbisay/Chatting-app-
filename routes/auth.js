@@ -2,6 +2,7 @@ import express from "express";
 import bcrypt from "bcrypt";
 import User from "../models/user.js";
 import jwt from "jsonwebtoken";
+import { env } from "../config/env.js";
 
 const authroute = express.Router();
 
@@ -37,7 +38,7 @@ const user = await User.findOne({ name }).select("+password");
 const ok = user && await bcrypt.compare(password, user.password);
 if (!ok) return res.status(401).render("login", { alertMessage: "Invalid name or password" });
 const token = jwt.sign({ id: user._id , name: user.name }, process.env.JWT_SECRET, { expiresIn: process.env.JWT_EXPIRES_IN });
-res.cookie("token", token, { httpOnly: true });
+res.cookie("token", token, { httpOnly: true ,  maxAge: env.maxage });
 res.redirect("/");
 });
 
