@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel = "stylesheet" href = "/css/convo.css">
+    <title>Talkiee</title>
+</head>
+<body>
+   <div class="top-navBar">
+    <div>
+        <a href="/"><img src="/back-button.png" alt="back"></a>
+        <span><%= recievername %></span>
+    </div>
+   </div>
+
+   <div class="msgs"></div>
+
+   <div class="inputbar">
+        <input type="text" placeholder="type a message.." class="inputmsg">
+        <button class="send-btn">send</button>
+   </div>
+    <script src="/socket.io/socket.io.js"></script>
+    <script>
+        const sendername = "<%= sendername %>"
+        const recievername = "<%= recievername %>"
+    </script>
+    <script src = "/js/socket.js"></script>
+    <script src = "/js/convo.js"></script>
+</body>
+</html>

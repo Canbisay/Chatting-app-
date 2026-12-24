@@ -10,5 +10,8 @@ chatroute.get('/search', async (req, res) => {
 
     res.json(users);
 });
+chatroute.get('/:name' , async(req , res)=>{
+    res.render("convo" , { sendername : req.user.name , recievername: req.params.name });
+})
 
 export default chatroute;
