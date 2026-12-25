@@ -19,7 +19,7 @@ authroute.post("/register", async (req, res) => {
 
     try {
         await User.create({ name, phone, password: await bcrypt.hash(password, 10) });
-        res.redirect("/");
+        res.render("login");
     } catch (err) {
         if (err.name === "ValidationError") return fail(400, Object.values(err.errors)[0].message);
         if (err.code === 11000) return fail(409, `${Object.keys(err.keyPattern)[0]} is already taken`);

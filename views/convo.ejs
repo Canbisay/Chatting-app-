@@ -7,22 +7,41 @@
     <title>Talkiee</title>
 </head>
 <body>
-   <div class="top-navBar">
-    <div>
-        <a href="/"><img src="/back-button.png" alt="back"></a>
-        <span><%= recievername %></span>
-    </div>
-   </div>
+    <div class="convo-layout">
+    <!-- LEFT 30%: Friends Sidebar -->
+    <aside class="sidebar">
+        <div class="sidebar-header">
+        <a href="/" class="brand">
+            <img src="/talk-logo.png" alt="Talkiee" class="logo">
+        </a>
+        <input type="text" id="searchInput" placeholder="Search users...">
+        </div>
+        <div id="results"></div>
+        <div id="friendsList"></div>
+    </aside>
 
-   <div class="msgs"></div>
-   <div class="reply-preview" style="display: none;"> 
+    <!-- RIGHT 70%: Active Chat -->
+    <main class="chat-panel">
+        <div class="top-navBar">
+        <div>
+            <a href="/"><img src="/back-button.png" alt="back"></a>
+            <span><%= recievername %></span>
+        </div>
+        </div>
+
+        <div class="msgs"></div>
+
+        <div class="reply-preview" style="display: none;">
         <span class="reply-preview-text"></span>
         <button class="cancel-reply">✕</button>
-   </div>
-   <div class="inputbar">
-        <textarea rows="1" placeholder="type a message.." class="inputmsg"></textarea> 
+        </div>
+
+        <div class="inputbar">
+        <textarea rows="1" placeholder="type a message.." class="inputmsg"></textarea>
         <button class="send-btn">send</button>
-   </div>
+        </div>
+  </main>
+    </div>
     <script src="/socket.io/socket.io.js"></script>
     <script>
         const sendername = "<%= sendername %>"

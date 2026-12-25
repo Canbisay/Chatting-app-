@@ -2,7 +2,7 @@
 let myFriends = [];
 
 async function loadFriends() {
-  const res = await fetch('/chat/friends',{ cache: 'no-store' });
+  const res = await fetch('/chat/friends', { cache: 'no-store' });
   const friends = await res.json();
   const friendlist = document.querySelector('#chatBox');
 
@@ -37,63 +37,74 @@ const results = document.getElementById('results');
 const chatarea = document.getElementById('chatBox');
 
 // to see lists of users available while searching 
-searchInput.addEventListener('keydown', (e) => {
-  if (e.key === 'Enter') {
-    results.querySelector('.user-box')?.click();
-  }
-});
+let searchRequestId = 0;
 
 searchInput.addEventListener('input', async () => {
   const q = searchInput.value.trim();
-  results.innerHTML = '';
-  if (!q) return;
+  const currentRequest = ++searchRequestId;
+
+  if (!q) {
+    results.innerHTML = '';
+    return;
+  }
 
   const res = await fetch(`/chat/search?q=${encodeURIComponent(q)}`);
   const users = await res.json();
 
+  // Ignore if the user has already typed something newer
+  if (currentRequest !== searchRequestId) return;
+
+  results.innerHTML = '';
+
+  // Also prevent duplicates if the database itself returns the same name twice
+  const seen = new Set();
+
   users.forEach(user => {
-    if (!user || !user.name || user.name === sendername || myFriends.includes(user.name)) return;
+    if (
+      !user ||
+      !user.name ||
+      user.name === sendername ||
+      myFriends.includes(user.name) ||
+      seen.has(user.name)
+    ) return;
+
+    seen.add(user.name);
+
     const div = document.createElement('div');
     div.className = 'user-box';
 
     const nameSpan = document.createElement('span');
     nameSpan.textContent = user.name;
 
-    if (!myFriends.includes(user.name)) {
     const btn = document.createElement('button');
     btn.textContent = 'Add';
-    btn.className = "user-box-btn"
+    btn.className = 'user-box-btn';
 
     btn.addEventListener('click', async (e) => {
       e.stopPropagation();
-      const res = await fetch('/chat/addfriends', {
+      const addRes = await fetch('/chat/addfriends', {
         method: 'POST',
-        headers: {
-          'Content-Type': 'application/json'
-        },
+        headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ friends: user.name })
       });
 
-      if(res.ok){
+      if (addRes.ok) {
         btn.remove();
         myFriends.push(user.name);
         await loadFriends();
       }
-      
     });
 
     div.appendChild(nameSpan);
     div.appendChild(btn);
-    }
 
     div.addEventListener('click', () => {
-      window.location.href = `/chat/${user.name}`;
+      window.location.href = `/chat/${encodeURIComponent(user.name)}`;
     });
 
     results.appendChild(div);
   });
 });
-
 
 /* ---------- chat ---------- */
 const chatBox = document.getElementById('chatBox');

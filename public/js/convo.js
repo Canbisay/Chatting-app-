@@ -68,3 +68,36 @@ socket.on('new_message', (msg) => {
     messagesDiv.scrollTop = messagesDiv.scrollHeight;
   }
 });
+
+async function loadFriends() {
+  const res = await fetch('/chat/friends', { cache: 'no-store' });
+  const friends = await res.json();
+  const friendlist = document.querySelector('#friendsList');
+
+  if (!friendlist || !friends || friends.length === 0) return;
+
+  const currentChat = decodeURIComponent(
+    window.location.pathname.split('/').filter(Boolean).pop() || ''
+  ).toLowerCase();
+
+  friendlist.innerHTML = '';
+
+  friends.forEach((friend) => {
+    const div = document.createElement('div');
+    div.className = 'friend-box';
+
+    if (friend.trim().toLowerCase() === currentChat) {
+      div.classList.add('active'); // highlights candisay in #4a555c
+    }
+
+    div.textContent = friend;
+    div.addEventListener('click', () => {
+      window.location.href = `/chat/${encodeURIComponent(friend)}`;
+    });
+
+    friendlist.appendChild(div);
+  });
+}
+
+loadFriends();
+

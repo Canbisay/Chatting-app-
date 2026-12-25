@@ -1,5 +1,7 @@
 * {
     box-sizing: border-box;
+    margin: 0;
+    padding: 0;
 }
 
 html, body {
@@ -136,19 +138,6 @@ body {
   width: 70%;                           
 }
 
-
-
-@media (max-width: 768px) { 
-  .msgs {                   
-    width: 100%;            
-    border-left: none;      
-    border-right: none;     
-  }
-  .msgs::before {        
-    left: 0;
-    width: 100%;
-  }
-}
 .reply-preview {
   display: flex;
   justify-content: space-between;
@@ -175,7 +164,7 @@ body {
 
 .inputmsg {
   flex: 1;
-  min-height: 32px;
+  min-height: 40px;
   max-height: 120px;
   height: auto;
   resize: none;
@@ -183,15 +172,205 @@ body {
   line-height: 1.4;
   font-family: inherit;
   border-radius: 16px;
-  padding-left: 10px;
-  padding-right: 8px;
-  padding-bottom: 4px;
+  padding: 8px 14px;
   font-size: 16px;
 }
 
 .send-btn{
   border-radius: 14px;
   min-height: 24px;
+  min-width: 40px;
   border-color: none;
   border-style: none;
+}
+
+.convo-layout {
+  display: flex;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+}
+
+/* LEFT: 30% */
+.sidebar {
+  width: 30%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  border-right: 1px solid #d1d5db;
+  background-color: #16221c;
+  overflow: hidden;
+}
+
+.sidebar-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+#friendsList {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 8px;
+  overflow-y: auto;
+}
+
+/* RIGHT: 70% */
+.chat-panel {
+  width: 70%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.chat-panel .top-navBar {
+  flex-shrink: 0;
+}
+
+.chat-panel .msgs {
+  flex: 1;
+  width: 100%;
+  overflow-y: auto;
+  position: relative;
+}
+
+.chat-panel .reply-preview,
+.chat-panel .inputbar {
+  width: 100%;
+  flex-shrink: 0;
+}
+
+/* LEFT SIDEBAR (30%) */
+.sidebar {
+  width: 30%;
+  min-width: 260px;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  background-color: #16221c;
+  border-right: 1px solid #2a3942;
+  position: relative;
+  z-index: 2; /* keeps sidebar cleanly above everything */
+  overflow: hidden;
+}
+
+.sidebar-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.sidebar-header .logo {
+  width: 36px;
+  height: 36px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+#searchInput {
+  flex: 1;
+  width: 100%;
+  padding: 8px 14px;
+  border-radius: 20px;
+  border: none;
+  outline: none;
+  background-color: #202c33;
+  color: #e9edef;
+  font-size: 14px;
+}
+
+#searchInput::placeholder {
+  color: #8696a0;
+}
+
+/* Friends list with 2px gap */
+#friendsList {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 8px;
+  overflow-y: auto;
+}
+
+/* Individual friend div box */
+.friend-box {
+  padding: 12px 16px;
+  border-radius: 8px;
+  background-color: #1f2c33;
+  color: #e9edef;
+  font-size: 15px;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.friend-box:hover {
+  background-color: #2a3942;
+}
+
+/* Greyish highlight for the currently opened chat */
+.friend-box.active {
+  background-color: #2e414e !important;
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.chat-panel .msgs {
+  flex: 1;
+  width: 100%;
+  position: relative;   /* traps ::before inside the right side */
+  overflow-y: auto;
+  overflow-x: hidden;
+  background-color: #ece5dd;
+}
+
+.chat-panel .msgs::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  width: 100%;
+  height: 100%;
+  background-image: url('/chat_doodle_bg.png');
+  background-repeat: repeat;
+  background-size: 400px;
+  opacity: 0.25;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Keep actual messages above the doodle layer */
+.chat-panel .msgs > * {
+  position: relative;
+  z-index: 1;
+}
+
+@media (max-width: 768px) {
+  .sidebar {
+    display: none;
+  }
+
+  .chat-panel {
+    width: 100%;
+  }
+
+  .msgs {
+    width: 100%;
+    border-left: none;
+    border-right: none;
+  }
+
+  .msgs::before {
+    left: 0;
+    width: 100%;
+  }
 }
