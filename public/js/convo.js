@@ -101,3 +101,12 @@ async function loadFriends() {
 
 loadFriends();
 
+// to make the window fit to screen in older browsers
+if (window.visualViewport) {
+  const layout = document.querySelector('.convo-layout');
+  const syncHeight = () => {
+    layout.style.height = `${window.visualViewport.height}px`;
+  };
+  window.visualViewport.addEventListener('resize', syncHeight);
+  window.visualViewport.addEventListener('scroll', syncHeight);
+}
