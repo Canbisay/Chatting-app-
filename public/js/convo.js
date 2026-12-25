@@ -37,6 +37,8 @@ sendBtn.addEventListener('click', () => {
   });
 
   msgInput.value = '';
+  msgInput.style.height = 'auto';
+  msgInput.focus();
   replyingTo = null;
   replyPreview.style.display = 'none';
 });

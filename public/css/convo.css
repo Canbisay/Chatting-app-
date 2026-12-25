@@ -124,34 +124,17 @@ body {
   color: #f3eed9;
 }
 
-.msgs::before {                           
-  content: "";                            
-  position: fixed;                     
-  inset: 0;                               
-  background-image: url('../chat_doodle_bg.png'); 
-  background-size: cover;                 
-  background-position: center;            
-  opacity: 0.25;                          
-  pointer-events: none;                   
-  z-index: 0;  
-  top: 0;                 
-  bottom: 0;              
-  left: 15%;
-  width: 70%;                           
-}
-
 .reply-preview {
-  display: flex;
-  justify-content: space-between;
+ display: flex;
   align-items: center;
-  width: 100%;
-  margin: 0 auto;
+  justify-content: space-between;
+  gap: 8px;
   padding: 6px 12px;
-  background: #1f3d2b;
-  font-size: 18px;
+  background-color: #1f3d2b;
+  flex-shrink: 0;
+  width: 100%;
   box-sizing: border-box;
-  max-height: 35px;
-  z-index: 1000;
+  overflow: hidden;
 }
 
 .reply-quote {
@@ -194,59 +177,43 @@ body {
   overflow: hidden;
 }
 
-/* LEFT: 30% */
-.sidebar {
-  width: 30%;
-  height: 100%;
-  display: flex;
-  flex-direction: column;
-  border-right: 1px solid #d1d5db;
-  background-color: #16221c;
-  overflow: hidden;
-}
-
-.sidebar-header {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  padding: 12px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-}
-
-#friendsList {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  padding: 8px;
-  overflow-y: auto;
-}
-
 /* RIGHT: 70% */
 .chat-panel {
   width: 70%;
   height: 100%;
-  min-height: 0;       
+  min-height: 0;
   display: flex;
   flex-direction: column;
-  overflow: hidden;
+  position: relative;        /* anchors the static doodle */
+  overflow: hidden;          /* stops .chat-panel itself from scrolling */
+  background-color: #ece5dd; /* base beige behind the doodle */
+}
+
+/* Static doodle layer that never scrolls with messages */
+.chat-panel::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background-image: url('/chat_doodle_bg.png');
+  background-repeat: repeat;
+  background-size: 400px;
+  opacity: 0.25;
+  pointer-events: none;
+  z-index: 0;
 }
 
 .chat-panel .top-navBar {
   flex-shrink: 0;
-}
-
-.chat-panel .msgs {
-  flex: 1;
-  width: 100%;
-  overflow-y: auto;
   position: relative;
+  z-index: 1;
 }
 
 .chat-panel .reply-preview,
 .chat-panel .inputbar {
   width: 100%;
   flex-shrink: 0;
+  position: relative;
+  z-index: 1;
 }
 
 /* LEFT SIDEBAR (30%) */
@@ -259,7 +226,7 @@ body {
   background-color: #16221c;
   border-right: 1px solid #2a3942;
   position: relative;
-  z-index: 2; 
+  z-index: 2;
   overflow: hidden;
 }
 
@@ -294,7 +261,6 @@ body {
   color: #8696a0;
 }
 
-
 #friendsList {
   flex: 1;
   display: flex;
@@ -319,9 +285,9 @@ body {
   background-color: #2a3942;
 }
 
-/* Greyish highlight for the currently opened chat */
+/*  highlight for the currently opened chat */
 .friend-box.active {
-  background-color: #2e414e !important;
+  background-color: #4a555c !important;
   color: #ffffff;
   font-weight: 600;
 }
@@ -329,33 +295,54 @@ body {
 .chat-panel .msgs {
   flex: 1;
   width: 100%;
-  position: relative;   /* traps ::before inside the right side */
+  min-height: 0;
+  position: relative;
+  z-index: 1;
   overflow-y: auto;
   overflow-x: hidden;
-  background-color: #ece5dd;
-}
-
-.chat-panel .msgs::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  width: 100%;
-  height: 100%;
-  background-image: url('/chat_doodle_bg.png');
-  background-repeat: repeat;
-  background-size: 400px;
-  opacity: 0.25;
-  pointer-events: none;
-  z-index: 0;
+  background: transparent; /* lets the static .chat-panel::before doodle show through */
 }
 
 /* Keep actual messages above the doodle layer */
 .chat-panel .msgs > * {
   position: relative;
   z-index: 1;
+}
+
+/* Ensures reply text & X button sit on 1 row so ellipsis works */
+.reply-preview {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 12px;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+.reply-preview button {
+  flex-shrink: 0;
+}
+
+.reply-preview span,
+.reply-preview p,
+.reply-text {
+  flex: 1;
+  min-width: 0;            /* critical: allows ellipsis inside flexbox */
+  white-space: nowrap;     /* keeps it strictly 1 row */
+  overflow: hidden;
+  text-overflow: ellipsis; 
+}
+
+/* Truncates the quoted message inside already-sent chat bubbles */
+.msg .reply-quote,
+.msg .replied-msg,
+.msg .reply-snippet {
+  display: block;
+  max-width: 100%;
+  white-space: nowrap;     /* strictly 1 row */
+  overflow: hidden;
+  text-overflow: ellipsis; /* adds "..." when too long */
 }
 
 @media (max-width: 768px) {
@@ -365,21 +352,24 @@ body {
 
   .chat-panel {
     width: 100%;
+    height: 100dvh;
+    min-height: 0;
   }
 
   .chat-panel .msgs {
-    padding-bottom: 70px; /* space so last message isn't hidden behind fixed inputbar */
-    min-height: 0;       /* critical: enables internal scrolling on mobile */
-    overflow-y: auto;
     flex: 1;
+    min-height: 0;
+    padding-bottom: 10px;
+    overflow-y: auto;
   }
 
+  /* Keeps .inputbar stacked cleanly below .reply-preview */
   .inputbar {
-    position: fixed !important;
-    bottom: 0;
-    left: 0;
-    right: 0;
+    position: relative;
+    bottom: auto;
+    left: auto;
+    right: auto;
     width: 100%;
-    z-index: 999;
+    flex-shrink: 0;
   }
 }
